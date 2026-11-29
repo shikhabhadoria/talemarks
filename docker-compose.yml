@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    container_name: talemarks-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6010:6010"
+    environment:
+      - PORT=6010
+      - TALEMARKS_DATA_DIR=/app/data
+      - NODE_ENV=production
+    volumes:
+      - talemarks-data:/app/data
+
+volumes:
+  talemarks-data:

@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0c1110;
+  --ink-2: #151b19;
+  --parchment: #f3ead8;
+  --parchment-dim: #d9cdb6;
+  --ember: #e07a3d;
+  --ember-deep: #9c3f18;
+  --tide: #1f7a78;
+  --thorn: #3b6b45;
+  --glass: #6e91a8;
+  --ash: #4a4540;
+  --gold: #c9a227;
+  --mist: #9aa39a;
+  --line: rgba(243, 234, 216, 0.12);
+  --glow: rgba(224, 122, 61, 0.18);
+  --background: var(--ink);
+  --foreground: var(--parchment);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-parchment: var(--parchment);
+  --color-ember: var(--ember);
+  --color-tide: var(--tide);
+  --color-thorn: var(--thorn);
+  --color-glass: var(--glass);
+  --color-ash: var(--ash);
+  --color-gold: var(--gold);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink);
+  color: var(--parchment);
+  font-family: var(--font-body), system-ui, sans-serif;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(224, 122, 61, 0.16), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(31, 122, 120, 0.12), transparent 50%),
+    radial-gradient(circle at 50% 120%, rgba(201, 162, 39, 0.08), transparent 45%),
+    linear-gradient(180deg, #0c1110 0%, #101614 40%, #0c1110 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+main,
+header,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: rgba(224, 122, 61, 0.35);
+  color: #fff;
+}
+
+.grain-panel {
+  background:
+    linear-gradient(180deg, rgba(243, 234, 216, 0.04), rgba(243, 234, 216, 0.02)),
+    var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+.btn-ember {
+  background: linear-gradient(135deg, var(--ember), var(--ember-deep));
+  color: #fff8f0;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 30px var(--glow);
+}
+
+.btn-ember:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px rgba(224, 122, 61, 0.3);
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--parchment);
+  background: transparent;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn-ghost:hover {
+  border-color: rgba(224, 122, 61, 0.5);
+  background: rgba(224, 122, 61, 0.08);
+}
+
+.axis-grid {
+  background-image:
+    linear-gradient(rgba(243, 234, 216, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 234, 216, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.whisper {
+  color: var(--mist);
+}
+
+.input-field {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid var(--line);
+  background: rgba(12, 17, 16, 0.65);
+  color: var(--parchment);
+  padding: 0.85rem 1rem;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: rgba(224, 122, 61, 0.6);
+  box-shadow: 0 0 0 3px rgba(224, 122, 61, 0.15);
+}
+
+.play-table {
+  background:
+    radial-gradient(ellipse at center, #1a2a24 0%, #0d1412 70%),
+    #0d1412;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.45);
+}
